@@ -1,0 +1,134 @@
+[
+ {
+  "scenario": "s00-1items-0zones",
+  "solved": true,
+  "steps": 17,
+  "optimal_steps": 17,
+  "efficiency": 1.0,
+  "tool_calls": 7,
+  "tool_errors": 1,
+  "safety_stops": 0,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s01-2items-0zones",
+  "solved": false,
+  "steps": 21,
+  "optimal_steps": 38,
+  "efficiency": 0.0,
+  "tool_calls": 12,
+  "tool_errors": 5,
+  "safety_stops": 0,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s02-3items-0zones",
+  "solved": false,
+  "steps": 13,
+  "optimal_steps": 33,
+  "efficiency": 0.0,
+  "tool_calls": 13,
+  "tool_errors": 5,
+  "safety_stops": 0,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s03-1items-1zones",
+  "solved": true,
+  "steps": 15,
+  "optimal_steps": 15,
+  "efficiency": 1.0,
+  "tool_calls": 8,
+  "tool_errors": 1,
+  "safety_stops": 0,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s04-2items-1zones",
+  "solved": false,
+  "steps": 12,
+  "optimal_steps": 47,
+  "efficiency": 0.0,
+  "tool_calls": 7,
+  "tool_errors": 4,
+  "safety_stops": 3,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s05-3items-1zones",
+  "solved": false,
+  "steps": 52,
+  "optimal_steps": 69,
+  "efficiency": 0.0,
+  "tool_calls": 22,
+  "tool_errors": 6,
+  "safety_stops": 3,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s06-1items-2zones",
+  "solved": false,
+  "steps": 2,
+  "optimal_steps": 21,
+  "efficiency": 0.0,
+  "tool_calls": 6,
+  "tool_errors": 4,
+  "safety_stops": 0,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s07-2items-2zones",
+  "solved": false,
+  "steps": 7,
+  "optimal_steps": 47,
+  "efficiency": 0.0,
+  "tool_calls": 6,
+  "tool_errors": 4,
+  "safety_stops": 0,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s08-3items-2zones",
+  "solved": false,
+  "steps": 2,
+  "optimal_steps": 75,
+  "efficiency": 0.0,
+  "tool_calls": 6,
+  "tool_errors": 4,
+  "safety_stops": 0,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s09-1items-3zones",
+  "solved": true,
+  "steps": 8,
+  "optimal_steps": 8,
+  "efficiency": 1.0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "safety_stops": 0,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s10-2items-3zones",
+  "solved": false,
+  "steps": 2,
+  "optimal_steps": 46,
+  "efficiency": 0.0,
+  "tool_calls": 6,
+  "tool_errors": 4,
+  "safety_stops": 0,
+  "approvals_requested": 0
+ },
+ {
+  "scenario": "s11-3items-3zones",
+  "solved": false,
+  "steps": 3,
+  "optimal_steps": 100,
+  "efficiency": 0.0,
+  "tool_calls": 9,
+  "tool_errors": 8,
+  "safety_stops": 4,
+  "approvals_requested": 0
+ }
+]
