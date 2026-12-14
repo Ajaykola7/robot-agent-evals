@@ -77,3 +77,11 @@ tests/                     unit tests, including the agent loop against a script
 ...#H..#.....HH.
 ................
 ```
+
+## Where the numbers come from
+
+Every number in this README comes from running the code in this repository.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
