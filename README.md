@@ -77,3 +77,11 @@ tests/                     unit tests, including the agent loop against a script
 ...#H..#.....HH.
 ................
 ```
+
+## How it was built
+
+Built with [Claude Code](https://claude.com/claude-code), an AI coding agent, as a pair programmer. Every number in this README comes from running the code in this repository.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
