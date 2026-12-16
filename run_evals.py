@@ -53,14 +53,21 @@ def evaluate(policy, scenarios) -> list[dict]:
 
 
 def summary(name: str, rows: list[dict]) -> str:
+    failed = [r for r in rows if r.get("error")]
+    rows = [r for r in rows if not r.get("error")]  # a run that never finished is not a score
+    warning = [f"**{len(failed)} scenario(s) did not finish and are not scored.** First error: {failed[0]['error']}", ""] if failed else []
+    if not rows:
+        return "\n".join([f"## {name}", "", *warning]).rstrip()
     n = len(rows)
     solved = sum(r["solved"] for r in rows)
     eff = [r["efficiency"] for r in rows if r["solved"]]
     lines = [
         f"## {name}",
         "",
+        *warning,
         f"Solved {solved}/{n} ({solved / n:.0%}) | mean path efficiency {sum(eff) / len(eff) if eff else 0:.2f} | "
         f"tool errors {sum(r['tool_errors'] for r in rows)} | safety stops {sum(r['safety_stops'] for r in rows)}",
+        *(["", f"Tokens: {sum(r['input_tokens'] for r in rows):,} in, {sum(r['output_tokens'] for r in rows):,} out over {sum(r['turns'] for r in rows)} turns"] if all("turns" in r for r in rows) else []),
         "",
         "| scenario | solved | steps | optimal | errors | safety stops |",
         "|---|---|---|---|---|---|",

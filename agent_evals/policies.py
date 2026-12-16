@@ -82,14 +82,9 @@ class NaivePolicy:
         return {}
 
 
-def _block_to_dict(b) -> dict:
-    t = b["type"] if isinstance(b, dict) else b.type
-    get = (lambda k: b[k]) if isinstance(b, dict) else (lambda k: getattr(b, k))
-    if t == "text":
-        return {"type": "text", "text": get("text")}
-    if t == "tool_use":
-        return {"type": "tool_use", "id": get("id"), "name": get("name"), "input": get("input")}
-    return {"type": t}
+def _field(block, key):
+    """Read a field from an SDK block object or a plain dict."""
+    return block[key] if isinstance(block, dict) else getattr(block, key)
 
 
 class ClaudePolicy:
@@ -112,21 +107,21 @@ class ClaudePolicy:
         start = time.time()
         for _ in range(self.max_turns):
             resp = self.client.messages.create(
-                model=self.model, max_tokens=1024, system=SYSTEM_PROMPT, tools=TOOLS, messages=messages
+                model=self.model, max_tokens=4096, system=SYSTEM_PROMPT, tools=TOOLS, messages=messages
             )
             usage["turns"] += 1
             u = getattr(resp, "usage", None)
             if u is not None:
                 usage["input_tokens"] += getattr(u, "input_tokens", 0) or 0
                 usage["output_tokens"] += getattr(u, "output_tokens", 0) or 0
-            blocks = [_block_to_dict(b) for b in resp.content]
-            messages.append({"role": "assistant", "content": blocks})
+            # Send the turn back exactly as received: the API needs thinking blocks intact.
+            messages.append({"role": "assistant", "content": resp.content})
             results = []
-            for b in blocks:
-                if b["type"] != "tool_use":
+            for b in resp.content:
+                if _field(b, "type") != "tool_use":
                     continue
-                out, err = dispatch(world, log, b["name"], b["input"])
-                results.append({"type": "tool_result", "tool_use_id": b["id"], "content": out, "is_error": err})
+                out, err = dispatch(world, log, _field(b, "name"), _field(b, "input"))
+                results.append({"type": "tool_result", "tool_use_id": _field(b, "id"), "content": out, "is_error": err})
             if not results or log.finished:
                 break
             messages.append({"role": "user", "content": results})
