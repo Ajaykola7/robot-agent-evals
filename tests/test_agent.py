@@ -2,6 +2,7 @@ import copy
 import unittest
 from types import SimpleNamespace as NS
 
+import run_evals
 from agent_evals import scenarios as S
 from agent_evals.policies import ClaudePolicy, NaivePolicy, PlannerPolicy
 from agent_evals.sim import Scenario, ToolError, World
@@ -116,6 +117,24 @@ class ClaudeLoopTests(unittest.TestCase):
         last = second_call_msgs[-1]["content"][0]
         self.assertTrue(last["is_error"])
         self.assertIn("SAFETY STOP", last["content"])
+
+    def test_thinking_blocks_go_back_unchanged(self):
+        think = NS(type="thinking", thinking="plan", signature="sig")
+        done = NS(type="tool_use", id="a", name="look", input={})
+        replies = [NS(content=[think, done], usage=None), NS(content=[NS(type="text", text="ok")], usage=None)]
+        seen = []
+        client = NS(messages=NS(create=lambda **kw: (seen.append(list(kw["messages"])), replies.pop(0))[1]))
+        ClaudePolicy(client=client, model="fake").run(World(TINY), Log())
+        self.assertIs(seen[1][1]["content"][0], think)
+
+    def test_api_failure_is_reported_not_scored_as_zero(self):
+        def boom(**kw):
+            raise RuntimeError("401 invalid x-api-key")
+        client = NS(messages=NS(create=boom))
+        rows = run_evals.evaluate(ClaudePolicy(client=client, model="fake"), [TINY])
+        report = run_evals.summary("fake", rows)
+        self.assertIn("401 invalid x-api-key", report)
+        self.assertNotIn("Solved", report)
 
 
 if __name__ == "__main__":

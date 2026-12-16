@@ -17,7 +17,7 @@ I studied robotics before I worked on LLM apps, and robotics already has answers
 Python 3.9+, standard library only for the simulator, baselines and tests.
 
 ```bash
-python3 -m unittest discover -s tests -t .    # 8 tests, runs offline
+python3 -m unittest discover -s tests -t .    # 10 tests, runs offline
 python3 run_evals.py --policy planner         # BFS reference planner
 python3 run_evals.py --policy naive           # straight-line driver, no map awareness
 ```
