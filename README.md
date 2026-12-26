@@ -27,7 +27,7 @@ To run the LLM agent:
 ```bash
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=...
-python3 run_evals.py --policy claude --limit 4          # model defaults to claude-sonnet-5-5
+python3 run_evals.py --policy claude --limit 4          # model defaults to claude-sonnet-5-6
 python3 run_evals.py --policy claude --model <model-id>  # or set AGENT_MODEL
 ```
 

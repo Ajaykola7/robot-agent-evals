@@ -96,7 +96,7 @@ class ClaudePolicy:
 
             client = anthropic.Anthropic()
         self.client = client
-        self.model = model or os.environ.get("AGENT_MODEL", "claude-sonnet-5-5")
+        self.model = model or os.environ.get("AGENT_MODEL", "claude-sonnet-5-6")
         self.max_turns = max_turns
         self.name = f"claude:{self.model}"
 

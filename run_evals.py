@@ -2,7 +2,7 @@
 
     python3 run_evals.py --policy planner
     python3 run_evals.py --policy naive
-    ANTHROPIC_API_KEY=... python3 run_evals.py --policy claude [--model claude-sonnet-5-5] [--limit 4]
+    ANTHROPIC_API_KEY=... python3 run_evals.py --policy claude [--model claude-sonnet-5-6] [--limit 4]
 """
 from __future__ import annotations
 
