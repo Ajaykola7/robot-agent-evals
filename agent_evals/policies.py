@@ -106,8 +106,9 @@ class ClaudePolicy:
         usage = {"input_tokens": 0, "output_tokens": 0, "turns": 0, "seconds": 0.0}
         start = time.time()
         for _ in range(self.max_turns):
+            # Thinking counts toward max_tokens, so leave it room; 16,000 still fits a non-streaming request.
             resp = self.client.messages.create(
-                model=self.model, max_tokens=4096, system=SYSTEM_PROMPT, tools=TOOLS, messages=messages
+                model=self.model, max_tokens=16000, system=SYSTEM_PROMPT, tools=TOOLS, messages=messages
             )
             usage["turns"] += 1
             u = getattr(resp, "usage", None)
@@ -123,6 +124,11 @@ class ClaudePolicy:
                 out, err = dispatch(world, log, _field(b, "name"), _field(b, "input"))
                 results.append({"type": "tool_result", "tool_use_id": _field(b, "id"), "content": out, "is_error": err})
             if not results or log.finished:
+                stop = getattr(resp, "stop_reason", None)
+                usage["stop_reason"] = stop
+                if not results and not log.finished and stop == "max_tokens":
+                    # Cut off by the token limit, not the model's choice: report it instead of scoring it.
+                    usage["error"] = "the reply was cut off at max_tokens before the task was done"
                 break
             messages.append({"role": "user", "content": results})
         usage["seconds"] = round(time.time() - start, 1)

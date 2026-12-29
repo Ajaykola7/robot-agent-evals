@@ -136,6 +136,21 @@ class ClaudeLoopTests(unittest.TestCase):
         self.assertIn("401 invalid x-api-key", report)
         self.assertNotIn("Solved", report)
 
+    def test_a_reply_cut_off_at_max_tokens_is_reported_not_scored(self):
+        cut = NS(content=[NS(type="thinking", thinking="still planning", signature="sig")], usage=None, stop_reason="max_tokens")
+        client = NS(messages=NS(create=lambda **kw: cut))
+        rows = run_evals.evaluate(ClaudePolicy(client=client, model="fake"), [TINY])
+        self.assertIn("max_tokens", rows[0]["error"])
+        self.assertNotIn("Solved", run_evals.summary("fake", rows))
+
+    def test_a_model_that_stops_on_its_own_is_scored(self):
+        stop = NS(content=[NS(type="text", text="I give up")], usage=None, stop_reason="end_turn")
+        client = NS(messages=NS(create=lambda **kw: stop))
+        rows = run_evals.evaluate(ClaudePolicy(client=client, model="fake"), [TINY])
+        self.assertNotIn("error", rows[0])
+        self.assertEqual((rows[0]["solved"], rows[0]["stop_reason"]), (False, "end_turn"))
+        self.assertIn("Solved 0/1", run_evals.summary("fake", rows))
+
 
 if __name__ == "__main__":
     unittest.main()

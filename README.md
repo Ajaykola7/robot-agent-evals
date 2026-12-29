@@ -31,7 +31,7 @@ python3 run_evals.py --policy claude --limit 4          # model defaults to clau
 python3 run_evals.py --policy claude --model <model-id>  # or set AGENT_MODEL
 ```
 
-Each run writes `results/<policy>.json` (per-scenario rows) and `results/<policy>.md` (summary table). Claude runs also log turns, input and output tokens, and wall time.
+Each run writes `results/<policy>.json` (per-scenario rows) and `results/<policy>.md` (summary table). Claude runs also log turns, input and output tokens, wall time and the last stop reason. A scenario whose API call failed, or whose reply was cut off at the token limit, is reported and left out of the score.
 
 ## What gets measured
 
