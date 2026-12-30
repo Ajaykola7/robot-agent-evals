@@ -2,6 +2,8 @@
 
 An LLM agent drives a simulated warehouse robot through tool calls. A safety layer sits between the agent and the robot, and an eval suite scores every run.
 
+![The BFS planner and the naive straight-line driver on the same warehouse scenario: the planner delivers all three items around the human zone, the naive driver is stopped three times at its edge](docs/runs.png)
+
 I studied robotics before I worked on LLM apps, and robotics already has answers to most of the problems agents run into. This repo puts a few of them into code:
 
 | Robotics idea | Here |
@@ -20,6 +22,7 @@ Python 3.9+, standard library only for the simulator, baselines and tests.
 python3 -m unittest discover -s tests -t .    # 10 tests, runs offline
 python3 run_evals.py --policy planner         # BFS reference planner
 python3 run_evals.py --policy naive           # straight-line driver, no map awareness
+python3 scripts/figure.py                     # redraws docs/runs.png (needs matplotlib)
 ```
 
 To run the LLM agent:
@@ -58,6 +61,7 @@ agent_evals/tools.py       tool schemas (Anthropic format) and the validating di
 agent_evals/policies.py    planner, naive driver, Claude sense-plan-act loop
 agent_evals/scenarios.py   seeded scenario generator with solvability check
 run_evals.py               runs a policy over all scenarios and writes reports
+scripts/figure.py          the figure at the top of this README
 tests/                     unit tests, including the agent loop against a scripted fake client
 ```
 
